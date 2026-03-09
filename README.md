@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://python.org)
 [![arXiv](https://img.shields.io/badge/arXiv-2026.XXXXX-red.svg)](https://arxiv.org)
-[![Leaderboard](https://img.shields.io/badge/Leaderboard-Live-orange.svg)](https://agi-bench.github.io)
+[![Leaderboard](https://img.shields.io/badge/Leaderboard-Live-orange.svg)](https://parthivpandya.github.io/agi-bench/dashboard/index.html)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg)]()
 
 <br/>
