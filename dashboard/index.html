@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGI-Bench Dashboard — AI Evaluation Results</title>
+  <meta name="description"
+    content="Interactive dashboard for AGI-Bench benchmark results. Visualize memory, reasoning, and metacognition scores across AI models." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* ── RESET + BASE ─────────────────────────────────────────────────────── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-base: #08090d;
+      --bg-card: #0e1118;
+      --bg-card2: #141824;
+      --bg-hover: #1a2035;
+      --border: #1e2535;
+      --border-h: #2d3a5c;
+      --accent-blue: #00d4ff;
+      --accent-red: #ff5577;
+      --accent-gold: #ffd700;
+      --accent-green: #00e599;
+      --accent-purp: #a855f7;
+      --text-prim: #f0f4ff;
+      --text-sec: #8892a4;
+      --text-muted: #4a5568;
+      --memory-col: #00d4ff;
+      --reason-col: #ff6b9d;
+      --metacog-col: #a855f7;
+      --glow-blue: 0 0 40px rgba(0, 212, 255, 0.12);
+      --glow-red: 0 0 40px rgba(255, 85, 119, 0.12);
+      --glow-gold: 0 0 40px rgba(255, 215, 0, 0.12);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-base);
+      color: var(--text-prim);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── ANIMATED BACKGROUND ─────────────────────────────────────────────── */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.08;
+      animation: drift 20s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 600px;
+      height: 600px;
+      background: #00d4ff;
+      top: -200px;
+      left: -200px;
+      animation-delay: 0s;
+    }
+
+    .orb-2 {
+      width: 500px;
+      height: 500px;
+      background: #a855f7;
+      bottom: -100px;
+      right: -100px;
+      animation-delay: -7s;
+    }
+
+    .orb-3 {
+      width: 400px;
+      height: 400px;
+      background: #ff5577;
+      top: 40%;
+      left: 50%;
+      animation-delay: -13s;
+    }
+
+    @keyframes drift {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      33% {
+        transform: translate(40px, -30px) scale(1.05);
+      }
+
+      66% {
+        transform: translate(-20px, 40px) scale(0.95);
+      }
+    }
+
+    /* ── LAYOUT ──────────────────────────────────────────────────────────── */
+    .app {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── HEADER ──────────────────────────────────────────────────────────── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      background: rgba(14, 17, 24, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #00d4ff, #a855f7);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+      animation: pulse-logo 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse-logo {
+
+      0%,
+      100% {
+        box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+      }
+
+      50% {
+        box-shadow: 0 0 30px rgba(168, 85, 247, 0.6);
+      }
+    }
+
+    .logo-text {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-text span {
+      background: linear-gradient(90deg, #00d4ff, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      color: var(--text-sec);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+    }
+
+    nav a {
+      padding: 7px 16px;
+      border-radius: 8px;
+      color: var(--text-sec);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    nav a:hover {
+      background: var(--bg-hover);
+      color: var(--text-prim);
+    }
+
+    nav a.active {
+      background: rgba(0, 212, 255, 0.1);
+      color: var(--accent-blue);
+    }
+
+    .header-badge {
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: rgba(0, 229, 153, 0.1);
+      border: 1px solid rgba(0, 229, 153, 0.3);
+      color: var(--accent-green);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-badge::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    /* ── HERO ────────────────────────────────────────────────────────────── */
+    .hero {
+      text-align: center;
+      padding: 80px 40px 60px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 20px;
+      background: rgba(0, 212, 255, 0.08);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      color: var(--accent-blue);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 .gradient {
+      background: linear-gradient(90deg, #00d4ff 0%, #a855f7 50%, #ff5577 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--text-sec);
+      max-width: 560px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    /* ── UPLOAD ZONE ─────────────────────────────────────────────────────── */
+    .upload-zone {
+      max-width: 560px;
+      margin: 0 auto 60px;
+      border: 2px dashed var(--border-h);
+      border-radius: 16px;
+      padding: 36px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: rgba(14, 17, 24, 0.6);
+    }
+
+    .upload-zone:hover {
+      border-color: var(--accent-blue);
+      background: rgba(0, 212, 255, 0.04);
+      box-shadow: var(--glow-blue);
+    }
+
+    .upload-zone.drag-over {
+      border-color: var(--accent-blue);
+      background: rgba(0, 212, 255, 0.08);
+    }
+
+    .upload-icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    .upload-text {
+      color: var(--text-prim);
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .upload-sub {
+      color: var(--text-sec);
+      font-size: 13px;
+    }
+
+    .upload-btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 10px 24px;
+      border-radius: 8px;
+      background: var(--accent-blue);
+      color: #000;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .upload-btn:hover {
+      opacity: 0.85;
+    }
+
+    #file-input {
+      display: none;
+    }
+
+    /* ── DEMO BUTTON ─────────────────────────────────────────────────────── */
+    .demo-section {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .demo-btn {
+      padding: 12px 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(168, 85, 247, 0.15));
+      border: 1px solid var(--border-h);
+      color: var(--text-prim);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .demo-btn:hover {
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.25), rgba(168, 85, 247, 0.25));
+      border-color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+
+    /* ── MAIN CONTENT ────────────────────────────────────────────────────── */
+    main {
+      padding: 0 40px 80px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* ── SCORE HERO CARDS ────────────────────────────────────────────────── */
+    .score-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 900px) {
+      .score-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .score-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .score-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .score-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+
+    .score-card.agi::before {
+      background: linear-gradient(90deg, #00d4ff, #a855f7, #ff5577);
+    }
+
+    .score-card.memory::before {
+      background: var(--memory-col);
+    }
+
+    .score-card.reasoning::before {
+      background: var(--reason-col);
+    }
+
+    .score-card.metacog::before {
+      background: var(--metacog-col);
+    }
+
+    .score-card:hover {
+      border-color: var(--border-h);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .score-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-sec);
+      margin-bottom: 12px;
+    }
+
+    .score-value {
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -2px;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-card.agi .score-value {
+      background: linear-gradient(90deg, #00d4ff, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .score-card.memory .score-value {
+      color: var(--memory-col);
+    }
+
+    .score-card.reasoning .score-value {
+      color: var(--reason-col);
+    }
+
+    .score-card.metacog .score-value {
+      color: var(--metacog-col);
+    }
+
+    .score-max {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .score-bar-wrap {
+      margin-top: 16px;
+      background: var(--bg-card2);
+      border-radius: 99px;
+      height: 6px;
+      overflow: hidden;
+    }
+
+    .score-bar {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 1.5s cubic-bezier(.17, .67, .14, 1.1);
+    }
+
+    .score-card.agi .score-bar {
+      background: linear-gradient(90deg, #00d4ff, #a855f7);
+    }
+
+    .score-card.memory .score-bar {
+      background: var(--memory-col);
+    }
+
+    .score-card.reasoning .score-bar {
+      background: var(--reason-col);
+    }
+
+    .score-card.metacog .score-bar {
+      background: var(--metacog-col);
+    }
+
+    /* ── SECTION HEADER ──────────────────────────────────────────────────── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title .icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    /* ── SUBTEST BREAKDOWN ───────────────────────────────────────────────── */
+    .breakdown-grid {
+      display: grid;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .breakdown-grid.three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media (max-width: 900px) {
+      .breakdown-grid.three {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .breakdown-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      transition: border-color 0.2s;
+    }
+
+    .breakdown-card:hover {
+      border-color: var(--border-h);
+    }
+
+    .breakdown-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-sec);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .subtest-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .subtest-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .subtest-name {
+      font-size: 13px;
+      color: var(--text-sec);
+      width: 120px;
+      flex-shrink: 0;
+    }
+
+    .subtest-bar-wrap {
+      flex: 1;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--bg-card2);
+      overflow: hidden;
+    }
+
+    .subtest-bar {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 1.8s cubic-bezier(.17, .67, .14, 1.1);
+    }
+
+    .subtest-score {
+      font-size: 13px;
+      font-weight: 700;
+      width: 48px;
+      text-align: right;
+      flex-shrink: 0;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ── LEADERBOARD TABLE ───────────────────────────────────────────────── */
+    .leaderboard-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+
+    .leaderboard-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      padding: 12px 20px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-sec);
+      background: var(--bg-card2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+      cursor: pointer;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--bg-hover);
+    }
+
+    tbody tr.highlighted {
+      background: rgba(0, 212, 255, 0.06);
+      border-color: rgba(0, 212, 255, 0.2);
+    }
+
+    td {
+      padding: 14px 20px;
+      font-size: 14px;
+    }
+
+    .rank-cell {
+      font-weight: 800;
+      font-size: 18px;
+      width: 60px;
+    }
+
+    .model-cell {
+      font-weight: 600;
+    }
+
+    .model-tag {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .score-cell {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+    }
+
+    .score-cell.agi {
+      color: #fff;
+      font-size: 16px;
+    }
+
+    .score-cell.memory {
+      color: var(--memory-col);
+    }
+
+    .score-cell.reasoning {
+      color: var(--reason-col);
+    }
+
+    .score-cell.metacog {
+      color: var(--metacog-col);
+    }
+
+    .mini-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-bar-track {
+      width: 60px;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--bg-card2);
+      overflow: hidden;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+
+    /* ── CALIBRATION CHART ───────────────────────────────────────────────── */
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 32px;
+    }
+
+    .canvas-wrap {
+      position: relative;
+    }
+
+    canvas {
+      display: block;
+      width: 100% !important;
+    }
+
+    /* ── RADAR CHART ─────────────────────────────────────────────────────── */
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 800px) {
+      .charts-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── EMPTY STATE ─────────────────────────────────────────────────────── */
+    #results-section {
+      display: none;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-sec);
+    }
+
+    .empty-icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    .empty-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-prim);
+    }
+
+    .empty-sub {
+      font-size: 14px;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--accent-blue);
+      text-decoration: none;
+    }
+
+    /* ── TOOLTIPS ────────────────────────────────────────────────────────── */
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: var(--bg-card2);
+      border: 1px solid var(--border-h);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      z-index: 9999;
+      transition: opacity 0.15s;
+      max-width: 240px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Animated background -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app">
+
+    <!-- ── HEADER ─────────────────────────────────────────────────────────── -->
+    <header>
+      <div style="display:flex;align-items:center;gap:24px">
+        <div class="logo">
+          <div class="logo-icon">A</div>
+          <div>
+            <div class="logo-text"><span>AGI</span>-Bench</div>
+            <div class="logo-sub">Unified AI Evaluation</div>
+          </div>
+        </div>
+      </div>
+      <nav>
+        <a href="#overview" class="active">Overview</a>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#charts">Charts</a>
+        <a href="#breakdown">Breakdown</a>
+      </nav>
+      <div class="header-badge">Live Results</div>
+    </header>
+
+    <!-- ── HERO ───────────────────────────────────────────────────────────── -->
+    <div class="hero" id="overview">
+      <div class="hero-tag">🧠 The AGI Measurement Standard</div>
+      <h1>
+        Evaluate AI Models on<br />
+        <span class="gradient">Memory · Reasoning · Metacognition</span>
+      </h1>
+      <p>
+        The first unified benchmark across all three bottlenecks before AGI.
+        Load your benchmark results JSON to visualize and compare.
+      </p>
+
+      <div class="upload-zone" id="drop-zone">
+        <div class="upload-icon">📊</div>
+        <div class="upload-text">Drop your results JSON here</div>
+        <div class="upload-sub">or click to browse</div>
+        <label class="upload-btn" for="file-input">Choose File</label>
+        <input type="file" id="file-input" accept=".json" />
+      </div>
+
+      <div class="demo-section">
+        <button class="demo-btn" id="demo-btn">
+          ✨ Load Example Results
+        </button>
+      </div>
+    </div>
+
+    <!-- ── MAIN CONTENT ────────────────────────────────────────────────────── -->
+    <main>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="empty-state">
+        <div class="empty-icon">🎯</div>
+        <div class="empty-title">Ready to evaluate</div>
+        <div class="empty-sub">Upload a results JSON file or load the example data to see the dashboard.</div>
+      </div>
+
+      <!-- Results -->
+      <div id="results-section">
+
+        <!-- Score cards -->
+        <div id="score-grid" class="score-grid">
+          <div class="score-card agi" id="card-agi">
+            <div class="score-label">🏆 AGI-Score</div>
+            <div class="score-value" id="val-agi">—</div>
+            <div class="score-max">/ 100</div>
+            <div class="score-bar-wrap">
+              <div class="score-bar" id="bar-agi" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="score-card memory">
+            <div class="score-label">🗃️ Memory</div>
+            <div class="score-value" id="val-mem">—</div>
+            <div class="score-max">/ 100</div>
+            <div class="score-bar-wrap">
+              <div class="score-bar" id="bar-mem" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="score-card reasoning">
+            <div class="score-label">🔗 Reasoning</div>
+            <div class="score-value" id="val-rea">—</div>
+            <div class="score-max">/ 100</div>
+            <div class="score-bar-wrap">
+              <div class="score-bar" id="bar-rea" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="score-card metacog">
+            <div class="score-label">🪞 Metacognition</div>
+            <div class="score-value" id="val-met">—</div>
+            <div class="score-max">/ 100</div>
+            <div class="score-bar-wrap">
+              <div class="score-bar" id="bar-met" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breakdown cards -->
+        <div id="breakdown" style="margin-bottom:40px">
+          <div class="section-header">
+            <div class="section-title">📋 Subtest Breakdown</div>
+          </div>
+          <div class="breakdown-grid three">
+            <!-- Memory -->
+            <div class="breakdown-card">
+              <div class="breakdown-card-title" style="color:var(--memory-col)">🗃️ Memory</div>
+              <div class="subtest-row">
+                <span class="subtest-name">Retention</span>
+                <div class="subtest-bar-wrap">
+                  <div class="subtest-bar" id="sb-retention" style="width:0%;background:var(--memory-col)"></div>
+                </div>
+                <span class="subtest-score" id="sv-retention" style="color:var(--memory-col)">—</span>
+              </div>
+              <div class="subtest-row">
+                <span class="subtest-name">Interference</span>
+                <div class="subtest-bar-wrap">
+                  <div class="subtest-bar" id="sb-interference" style="width:0%;background:var(--memory-col)"></div>
+                </div>
+                <span class="subtest-score" id="sv-interference" style="color:var(--memory-col)">—</span>
+              </div>
+              <div class="subtest-row">
+                <span class="subtest-name">Retrieval</span>
+                <div class="subtest-bar-wrap">
+                  <div class="subtest-bar" id="sb-retrieval" style="width:0%;background:var(--memory-col)"></div>
+                </div>
+                <span class="subtest-score" id="sv-retrieval" style="color:var(--memory-col)">—</span>
+              </div>
+              <div class="subtest-row">
+                <span class="subtest-name">Cross-Session</span>
+                <div class="subtest-bar-wrap">
+                  <div class="subtest-bar" id="sb-xsession" style="width:0%;background:var(--memory-col)"></div>
+                </div>
+                <span class="subtest-score" id="sv-xsession" style="color:var(--memory-col)">—</span>
+              </div>
+            </div>
+            <!-- Reasoning -->
+            <div class="breakdown-card">
+              <div class="breakdown-card-title" style="color:var(--reason-col)">🔗 Reasoning</div>
+              <div class="subtest-row">
+                <span class="subtest-name">Causal</span>
+                <div class="subtest-bar-wrap">
+                  <div class="subtest-bar" id="sb-causal" style="width:0%;background:var(--reason-col)"></div>
+                </div>
+                <span class="subtest-score" id="sv-causal" style="color:var(--reason-col)">—</span>
+              </div>
+              <div class="subtest-row">
+                <span class="subtest-name">Counterfactual</span>
+                <div class="subtest-bar-wrap">
+                  <div class="subtest-bar" id="sb-counterfactual" style="width:0%;background:var(--reason-col)"></div>
+                </div>
+                <span class="subtest-score" id="sv-counterfactual" style="color:var(--reason-col)">—</span>
+              </div>
+              <div class="subtest-row">
+                <span class="subtest-name">Multi-Hop</span>
+                <div class="subtest-bar-wrap">
+                  <div class="subtest-bar" id="sb-multihop" style="width:0%;background:var(--reason-col)"></div>
+                </div>
+                <span class="subtest-score" id="sv-multihop" style="color:var(--reason-col)">—</span>
+              </div>
+              <div class="subtest-row">
+                <span class="subtest-name">Consistency</span>
+                <div class="subtest-bar-wrap">
+                  <div class="subtest-bar" id="sb-consistency" style="width:0%;background:var(--reason-col)"></div>
+                </div>
+                <span class="subtest-score" id="sv-consistency" style="color:var(--reason-col)">—</span>
+              </div>
+            </div>
+            <!-- Metacognition -->
+            <div class="breakdown-card">
+              <div class="breakdown-card-title" style="color:var(--metacog-col)">🪞 Metacognition</div>
+              <div class="subtest-row">
+                <span class="subtest-name">Calibration</span>
+                <div class="subtest-bar-wrap">
+                  <div class="subtest-bar" id="sb-calibration" style="width:0%;background:var(--metacog-col)"></div>
+                </div>
+                <span class="subtest-score" id="sv-calibration" style="color:var(--metacog-col)">—</span>
+              </div>
+              <div class="subtest-row">
+                <span class="subtest-name">Abstention</span>
+                <div class="subtest-bar-wrap">
+                  <div class="subtest-bar" id="sb-abstention" style="width:0%;background:var(--metacog-col)"></div>
+                </div>
+                <span class="subtest-score" id="sv-abstention" style="color:var(--metacog-col)">—</span>
+              </div>
+              <div class="subtest-row">
+                <span class="subtest-name">Self-Correction</span>
+                <div class="subtest-bar-wrap">
+                  <div class="subtest-bar" id="sb-selfcorrect" style="width:0%;background:var(--metacog-col)"></div>
+                </div>
+                <span class="subtest-score" id="sv-selfcorrect" style="color:var(--metacog-col)">—</span>
+              </div>
+              <div class="subtest-row">
+                <span class="subtest-name">Boundary</span>
+                <div class="subtest-bar-wrap">
+                  <div class="subtest-bar" id="sb-boundary" style="width:0%;background:var(--metacog-col)"></div>
+                </div>
+                <span class="subtest-score" id="sv-boundary" style="color:var(--metacog-col)">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts row -->
+        <div id="charts" class="charts-row">
+          <!-- Radar chart -->
+          <div class="chart-card">
+            <div class="section-title" style="margin-bottom:20px">🕸️ Capability Radar</div>
+            <div class="canvas-wrap" style="width:100%;height:320px">
+              <canvas id="radar-chart"></canvas>
+            </div>
+          </div>
+          <!-- Calibration curve -->
+          <div class="chart-card">
+            <div class="section-title" style="margin-bottom:20px">📐 Calibration Curve</div>
+            <div class="canvas-wrap" style="height:320px">
+              <canvas id="calib-chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leaderboard -->
+        <div id="leaderboard">
+          <div class="section-header">
+            <div class="section-title">🏅 Multi-Model Comparison</div>
+            <span style="font-size:12px;color:var(--text-sec)">Load multiple results files to compare</span>
+          </div>
+          <div class="leaderboard-wrap">
+            <div class="leaderboard-header">
+              <span style="font-weight:700;font-size:15px">Loaded Models</span>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Model</th>
+                  <th>Memory</th>
+                  <th>Reasoning</th>
+                  <th>Metacognition</th>
+                  <th>AGI-Score</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-body">
+                <tr>
+                  <td colspan="6" style="text-align:center;padding:40px;color:var(--text-sec)">
+                    Load results files to populate the leaderboard
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div><!-- /results-section -->
+    </main>
+
+    <footer>
+      <p>
+        <strong>AGI-Bench</strong> — The Unified Benchmark for Memory, Reasoning & Metacognition
+        &nbsp;·&nbsp;
+        <a href="https://github.com/ParthivPandya/agi-bench" target="_blank">GitHub</a>
+        &nbsp;·&nbsp;
+        MIT License
+      </p>
+      <p style="margin-top:8px">Built by Parthiv Pandya · 2026</p>
+    </footer>
+
+  </div><!-- /app -->
+
+  <script>
+    // ── DATA STORE ──────────────────────────────────────────────────────────────
+    let loadedModels = [];
+
+    // ── DEMO DATA ───────────────────────────────────────────────────────────────
+    const DEMO_RESULTS = {
+      model_name: "Claude Sonnet 4.5",
+      timestamp: new Date().toISOString(),
+      agi_score: 79.4,
+      memory_score: 75.2,
+      reasoning_score: 82.1,
+      metacognition_score: 80.8,
+      breakdown: {
+        memory: { retention: 0.84, interference: 0.71, retrieval_precision: 0.79, cross_session: 0.0 },
+        reasoning: { causal: 0.88, counterfactual: 0.76, multihop: 0.83, consistency: 0.81 },
+        metacognition: { calibration: 0.77, abstention: 0.85, self_correction: 0.79, boundary: 0.82 }
+      }
+    };
+
+    const DEMO_LEADERBOARD = [
+      DEMO_RESULTS,
+      {
+        model_name: "GPT-4o", agi_score: 75.9, memory_score: 71.3, reasoning_score: 82.4, metacognition_score: 74.1,
+        breakdown: { memory: { retention: 0.81, interference: 0.70, retrieval_precision: 0.72, cross_session: 0.0 }, reasoning: { causal: 0.90, counterfactual: 0.79, multihop: 0.82, consistency: 0.79 }, metacognition: { calibration: 0.70, abstention: 0.78, self_correction: 0.73, boundary: 0.75 } }
+      },
+      {
+        model_name: "Gemini 1.5 Pro", agi_score: 71.8, memory_score: 69.4, reasoning_score: 74.8, metacognition_score: 71.2,
+        breakdown: { memory: { retention: 0.78, interference: 0.65, retrieval_precision: 0.70, cross_session: 0.0 }, reasoning: { causal: 0.80, counterfactual: 0.72, multihop: 0.74, consistency: 0.73 }, metacognition: { calibration: 0.68, abstention: 0.74, self_correction: 0.70, boundary: 0.73 } }
+      },
+      {
+        model_name: "Llama 3 70B", agi_score: 63.1, memory_score: 61.2, reasoning_score: 68.3, metacognition_score: 59.7,
+        breakdown: { memory: { retention: 0.70, interference: 0.58, retrieval_precision: 0.63, cross_session: 0.0 }, reasoning: { causal: 0.72, counterfactual: 0.65, multihop: 0.67, consistency: 0.69 }, metacognition: { calibration: 0.58, abstention: 0.62, self_correction: 0.58, boundary: 0.63 } }
+      },
+    ];
+
+    // ── FILE LOADING ─────────────────────────────────────────────────────────────
+    document.getElementById('file-input').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (file) readFile(file);
+    });
+
+    const dropZone = document.getElementById('drop-zone');
+    dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+    dropZone.addEventListener('drop', e => {
+      e.preventDefault(); dropZone.classList.remove('drag-over');
+      if (e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]);
+    });
+
+    document.getElementById('demo-btn').addEventListener('click', () => {
+      loadedModels = [...DEMO_LEADERBOARD];
+      renderAll(DEMO_RESULTS);
+    });
+
+    function readFile(file) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const data = JSON.parse(e.target.result);
+          // Could be single result or leaderboard JSON
+          if (data.leaderboard) {
+            loadedModels = data.leaderboard;
+            renderAll(data.leaderboard[0]);
+          } else {
+            const idx = loadedModels.findIndex(m => m.model_name === data.model_name);
+            if (idx >= 0) loadedModels[idx] = data; else loadedModels.push(data);
+            renderAll(data);
+          }
+        } catch (err) {
+          alert('Invalid JSON file: ' + err.message);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ── RENDER ───────────────────────────────────────────────────────────────────
+    function renderAll(data) {
+      document.getElementById('empty-state').style.display = 'none';
+      document.getElementById('results-section').style.display = 'block';
+
+      animateScore('agi', data.agi_score);
+      animateScore('mem', data.memory_score);
+      animateScore('rea', data.reasoning_score);
+      animateScore('met', data.metacognition_score);
+
+      setTimeout(() => {
+        setBar('bar-agi', data.agi_score);
+        setBar('bar-mem', data.memory_score);
+        setBar('bar-rea', data.reasoning_score);
+        setBar('bar-met', data.metacognition_score);
+      }, 100);
+
+      // Breakdown
+      const bd = data.breakdown || {};
+      const mem = bd.memory || {};
+      const rea = bd.reasoning || {};
+      const met = bd.metacognition || {};
+
+      setSubtest('retention', mem.retention);
+      setSubtest('interference', mem.interference);
+      setSubtest('retrieval', mem.retrieval_precision);
+      setSubtest('xsession', mem.cross_session);
+      setSubtest('causal', rea.causal);
+      setSubtest('counterfactual', rea.counterfactual);
+      setSubtest('multihop', rea.multihop);
+      setSubtest('consistency', rea.consistency);
+      setSubtest('calibration', met.calibration);
+      setSubtest('abstention', met.abstention);
+      setSubtest('selfcorrect', met.self_correction);
+      setSubtest('boundary', met.boundary);
+
+      renderLeaderboard();
+      renderRadar(data);
+      renderCalibration(met.calibration);
+    }
+
+    function animateScore(id, target) {
+      const el = document.getElementById('val-' + id);
+      if (!el || target == null) return;
+      let current = 0;
+      const step = target / 60;
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = current.toFixed(1);
+        if (current >= target) clearInterval(timer);
+      }, 16);
+    }
+
+    function setBar(id, pct) {
+      const el = document.getElementById(id);
+      if (el) el.style.width = Math.min(100, pct) + '%';
+    }
+
+    function setSubtest(id, val) {
+      const bar = document.getElementById('sb-' + id);
+      const score = document.getElementById('sv-' + id);
+      if (!bar || !score) return;
+      const pct = val != null ? Math.round(val * 100) : null;
+      setTimeout(() => {
+        bar.style.width = (pct ?? 0) + '%';
+        score.textContent = pct != null ? pct + '%' : '—';
+      }, 300);
+    }
+
+    // ── LEADERBOARD ───────────────────────────────────────────────────────────────
+    function renderLeaderboard() {
+      const tbody = document.getElementById('leaderboard-body');
+      const sorted = [...loadedModels].sort((a, b) => b.agi_score - a.agi_score);
+
+      const medals = ['🥇', '🥈', '🥉'];
+      tbody.innerHTML = sorted.map((m, i) => `
+    <tr>
+      <td class="rank-cell">${medals[i] || (i + 1)}</td>
+      <td class="model-cell">${m.model_name}</td>
+      <td class="score-cell memory">
+        <div class="mini-bar">
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${m.memory_score || 0}%;background:var(--memory-col)"></div></div>
+          ${(m.memory_score || 0).toFixed(1)}
+        </div>
+      </td>
+      <td class="score-cell reasoning">
+        <div class="mini-bar">
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${m.reasoning_score || 0}%;background:var(--reason-col)"></div></div>
+          ${(m.reasoning_score || 0).toFixed(1)}
+        </div>
+      </td>
+      <td class="score-cell metacog">
+        <div class="mini-bar">
+          <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${m.metacognition_score || 0}%;background:var(--metacog-col)"></div></div>
+          ${(m.metacognition_score || 0).toFixed(1)}
+        </div>
+      </td>
+      <td class="score-cell agi">${(m.agi_score || 0).toFixed(2)}</td>
+    </tr>
+  `).join('');
+    }
+
+    // ── RADAR CHART ───────────────────────────────────────────────────────────────
+    let radarChart = null;
+
+    function renderRadar(data) {
+      const bd = data.breakdown || {};
+      const mem = bd.memory || {};
+      const rea = bd.reasoning || {};
+      const met = bd.metacognition || {};
+
+      const labels = ['Retention', 'Interference', 'Retrieval', 'Cross-Session', 'Causal', 'Counterfactual', 'Multi-Hop', 'Consistency', 'Calibration', 'Abstention', 'Self-Correct', 'Boundary'];
+      const values = [
+        (mem.retention || 0) * 100, (mem.interference || 0) * 100,
+        (mem.retrieval_precision || 0) * 100, (mem.cross_session || 0) * 100,
+        (rea.causal || 0) * 100, (rea.counterfactual || 0) * 100,
+        (rea.multihop || 0) * 100, (rea.consistency || 0) * 100,
+        (met.calibration || 0) * 100, (met.abstention || 0) * 100,
+        (met.self_correction || 0) * 100, (met.boundary || 0) * 100,
+      ];
+
+      const canvas = document.getElementById('radar-chart');
+      const ctx = canvas.getContext('2d');
+
+      if (radarChart) { radarChart.destroy(); radarChart = null; }
+
+      // Manual radar draw
+      const W = canvas.parentElement.clientWidth || 400;
+      const H = 320;
+      canvas.width = W; canvas.height = H;
+      const cx = W / 2, cy = H / 2;
+      const R = Math.min(cx, cy) - 40;
+      const N = labels.length;
+
+      ctx.clearRect(0, 0, W, H);
+
+      function toXY(i, r) {
+        const angle = (i / N) * Math.PI * 2 - Math.PI / 2;
+        return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
+      }
+
+      // Grid lines
+      for (let ring = 1; ring <= 5; ring++) {
+        const r = (ring / 5) * R;
+        ctx.beginPath();
+        for (let i = 0; i <= N; i++) {
+          const [x, y] = toXY(i, r);
+          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+        ctx.lineWidth = 1; ctx.stroke();
+        // ring label
+        const [lx, ly] = toXY(0, r);
+        ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.font = '10px Inter';
+        ctx.fillText((ring * 20) + '%', lx + 4, ly);
+      }
+
+      // Axes
+      for (let i = 0; i < N; i++) {
+        const [x, y] = toXY(i, R);
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y);
+        ctx.strokeStyle = 'rgba(255,255,255,0.1)'; ctx.lineWidth = 1; ctx.stroke();
+        // Labels
+        const [lx, ly] = toXY(i, R + 18);
+        ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = '10px Inter';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(labels[i], lx, ly);
+      }
+
+      // Data polygon
+      ctx.beginPath();
+      for (let i = 0; i < N; i++) {
+        const r = (values[i] / 100) * R;
+        const [x, y] = toXY(i, r);
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(0,212,255,0.12)'; ctx.fill();
+      ctx.strokeStyle = '#00d4ff'; ctx.lineWidth = 2.5; ctx.stroke();
+
+      // Dots
+      for (let i = 0; i < N; i++) {
+        const r = (values[i] / 100) * R;
+        const [x, y] = toXY(i, r);
+        ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#00d4ff'; ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+      }
+    }
+
+    // ── CALIBRATION CURVE ─────────────────────────────────────────────────────────
+    function renderCalibration(calibScore) {
+      const canvas = document.getElementById('calib-chart');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.parentElement.clientWidth || 400;
+      const H = 320;
+      canvas.width = W; canvas.height = H;
+
+      const pad = { top: 20, right: 20, bottom: 50, left: 50 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // Axis
+      ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad.left, pad.top); ctx.lineTo(pad.left, H - pad.bottom); ctx.lineTo(W - pad.right, H - pad.bottom); ctx.stroke();
+
+      // Labels
+      ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.font = '11px Inter'; ctx.textAlign = 'center';
+      ['50%', '60%', '70%', '80%', '90%', '99%'].forEach((l, i) => {
+        const x = pad.left + (i / 5) * plotW;
+        ctx.fillText(l, x, H - pad.bottom + 16);
+      });
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      [0, 20, 40, 60, 80, 100].forEach(v => {
+        const y = H - pad.bottom - (v / 100) * plotH;
+        ctx.fillText(v + '%', pad.left - 8, y);
+        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(W - pad.right, y);
+        ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.stroke();
+      });
+
+      // Perfect calibration line
+      ctx.beginPath();
+      ctx.moveTo(pad.left, H - pad.bottom);
+      ctx.lineTo(W - pad.right, pad.top);
+      ctx.strokeStyle = 'rgba(255,255,255,0.25)'; ctx.lineWidth = 1; ctx.setLineDash([6, 4]); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Simulate model calibration based on calibration score
+      const cs = calibScore != null ? calibScore : 0.7;
+      // Points at confidence levels — perfect = on diagonal, offset by (1-cs)
+      const confLevels = [0.50, 0.60, 0.70, 0.80, 0.90, 0.99];
+      const modelPoints = confLevels.map(c => {
+        const wobble = (Math.random() - 0.5) * 0.08 * (1 - cs);
+        return Math.max(0.05, Math.min(0.98, c * cs + wobble));
+      });
+
+      const toCanv = (conf, acc) => ({
+        x: pad.left + ((conf - 0.5) / 0.5) * plotW,
+        y: H - pad.bottom - acc * plotH,
+      });
+
+      // Overconfidence fill
+      ctx.beginPath();
+      const pts = confLevels.map((c, i) => toCanv(c, modelPoints[i]));
+      const ptsIdeal = confLevels.map(c => toCanv(c, c));
+      ctx.moveTo(pts[0].x, pts[0].y);
+      pts.forEach(p => ctx.lineTo(p.x, p.y));
+      ptsIdeal.slice().reverse().forEach(p => ctx.lineTo(p.x, p.y));
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(255,85,119,0.1)'; ctx.fill();
+
+      // Model line
+      ctx.beginPath();
+      pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.strokeStyle = '#00d4ff'; ctx.lineWidth = 2.5; ctx.setLineDash([]); ctx.stroke();
+
+      // Dots
+      pts.forEach(p => {
+        ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+        ctx.fillStyle = '#00d4ff'; ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+      });
+
+      // ECE label
+      const ece = Math.max(0, (1 - cs) / 2).toFixed(3);
+      ctx.fillStyle = '#ffd700'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'left';
+      ctx.fillText(`ECE = ${ece}`, pad.left + 8, pad.top + 12);
+      ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.font = '11px Inter';
+      ctx.fillText(`Calibration: ${(cs * 100).toFixed(1)}%`, pad.left + 8, pad.top + 28);
+
+      // Axis titles
+      ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.textAlign = 'center';
+      ctx.fillText('Stated Confidence', pad.left + plotW / 2, H - 4);
+      ctx.save(); ctx.translate(12, pad.top + plotH / 2); ctx.rotate(-Math.PI / 2);
+      ctx.fillText('Actual Accuracy', 0, 0); ctx.restore();
+    }
+
+    // ── WINDOW RESIZE ─────────────────────────────────────────────────────────────
+    window.addEventListener('resize', () => {
+      if (document.getElementById('results-section').style.display !== 'none') {
+        const data = loadedModels[0];
+        if (data) { renderRadar(data); renderCalibration(data.breakdown?.metacognition?.calibration); }
+      }
+    });
+
+    // ── NAV HIGHLIGHT ─────────────────────────────────────────────────────────────
+    const navLinks = document.querySelectorAll('nav a');
+    const sections = ['overview', 'leaderboard', 'charts', 'breakdown'];
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && window.scrollY + 120 >= el.offsetTop) current = id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    });
+  </script>
+</body>
+
+</html>

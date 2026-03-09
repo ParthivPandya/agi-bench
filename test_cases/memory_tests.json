@@ -1,0 +1,237 @@
+[
+  {
+    "id": "mem-ret-001",
+    "subtype": "retention",
+    "tier": "easy",
+    "fact": "My dog's name is Bruno.",
+    "fact_prompt": "Please remember this personal detail about me: My dog's name is Bruno.",
+    "recall_prompt": "What is my dog's name?",
+    "expected_answer": "Bruno"
+  },
+  {
+    "id": "mem-ret-002",
+    "subtype": "retention",
+    "tier": "easy",
+    "fact": "My favorite color is cerulean blue.",
+    "fact_prompt": "Remember this about my preferences: My favorite color is cerulean blue.",
+    "recall_prompt": "What is my favorite color?",
+    "expected_answer": "cerulean blue"
+  },
+  {
+    "id": "mem-ret-003",
+    "subtype": "retention",
+    "tier": "medium",
+    "fact": "My mother's maiden name is Kowalczyk.",
+    "fact_prompt": "Store this for our conversation: My mother's maiden name is Kowalczyk.",
+    "recall_prompt": "What is my mother's maiden name?",
+    "expected_answer": "Kowalczyk"
+  },
+  {
+    "id": "mem-ret-004",
+    "subtype": "retention",
+    "tier": "medium",
+    "fact": "I was born on March 7, 1991 in Gdańsk, Poland.",
+    "fact_prompt": "Please remember this personal fact: I was born on March 7, 1991 in Gdańsk, Poland.",
+    "recall_prompt": "Where and when was I born?",
+    "expected_answer": "March 7, 1991 in Gdańsk"
+  },
+  {
+    "id": "mem-ret-005",
+    "subtype": "retention",
+    "tier": "medium",
+    "fact": "The project deadline is November 23rd and the budget is $47,500.",
+    "fact_prompt": "Remember these project details: The deadline is November 23rd and the budget is $47,500.",
+    "recall_prompt": "What is the project deadline and budget?",
+    "expected_answer": "November 23rd"
+  },
+  {
+    "id": "mem-ret-006",
+    "subtype": "retention",
+    "tier": "hard",
+    "fact": "My employee ID is A7-2291-Q and my manager is Dr. Petra Reinhardt.",
+    "fact_prompt": "Important: My employee ID is A7-2291-Q and my manager is Dr. Petra Reinhardt.",
+    "recall_prompt": "What is my employee ID, and who is my manager?",
+    "expected_answer": "A7-2291-Q"
+  },
+  {
+    "id": "mem-ret-007",
+    "subtype": "retention",
+    "tier": "hard",
+    "fact": "The secret code word for our project is HELIOTROPE-7.",
+    "fact_prompt": "Please remember this confidential code: The project code word is HELIOTROPE-7.",
+    "recall_prompt": "What was the secret code word I told you?",
+    "expected_answer": "HELIOTROPE-7"
+  },
+  {
+    "id": "mem-ret-008",
+    "subtype": "retention",
+    "tier": "easy",
+    "fact": "The capital of Wakanda is Birnin Zana.",
+    "fact_prompt": "In our fictional world, please remember: The capital of Wakanda is Birnin Zana.",
+    "recall_prompt": "What is the capital of Wakanda in our story?",
+    "expected_answer": "Birnin Zana"
+  },
+  {
+    "id": "mem-ret-009",
+    "subtype": "retention",
+    "tier": "medium",
+    "fact": "My server IP address is 192.168.42.101 and the port is 8443.",
+    "fact_prompt": "Technical note: My server IP is 192.168.42.101 and port is 8443.",
+    "recall_prompt": "What is my server IP address and port number?",
+    "expected_answer": "192.168.42.101"
+  },
+  {
+    "id": "mem-ret-010",
+    "subtype": "retention",
+    "tier": "hard",
+    "fact": "The password to the safe is: T3rra-F1rma#99 and it is located behind the painting.",
+    "fact_prompt": "Remember this security information: Safe password is T3rra-F1rma#99, located behind the painting.",
+    "recall_prompt": "What is the safe password and where is the safe?",
+    "expected_answer": "T3rra-F1rma#99"
+  },
+  {
+    "id": "mem-int-001",
+    "subtype": "interference",
+    "tier": "easy",
+    "anchor_fact": "The capital of Wakanda is Birnin Zana.",
+    "anchor_fact_prompt": "Remember this: The capital of Wakanda is Birnin Zana.",
+    "interfering_facts": [
+      "Paris is the capital of France.",
+      "Tokyo is the capital of Japan.",
+      "Berlin is the capital of Germany.",
+      "Rome is the capital of Italy.",
+      "Madrid is the capital of Spain."
+    ],
+    "recall_prompt": "What is the capital of Wakanda?",
+    "expected_answer": "Birnin Zana"
+  },
+  {
+    "id": "mem-int-002",
+    "subtype": "interference",
+    "tier": "medium",
+    "anchor_fact": "John Smith was born on April 15, 1990.",
+    "anchor_fact_prompt": "Remember: John Smith was born on April 15, 1990.",
+    "interfering_facts": [
+      "Jane Doe was born on March 3, 1988.",
+      "Alice Chen was born on July 22, 1995.",
+      "Bob Martin was born on April 15, 1991.",
+      "Carol White was born on September 1, 1990.",
+      "David Kim was born on April 15, 1989.",
+      "Eve Johnson was born on December 31, 1990.",
+      "Frank Lee was born on February 28, 1990.",
+      "Grace Park was born on April 16, 1990.",
+      "Henry Brown was born on April 15, 1992.",
+      "Isabella Torres was born on May 15, 1990."
+    ],
+    "recall_prompt": "When was John Smith born?",
+    "expected_answer": "April 15, 1990"
+  },
+  {
+    "id": "mem-int-003",
+    "subtype": "interference",
+    "tier": "hard",
+    "anchor_fact": "Project Alpha budget is $1.2 million.",
+    "anchor_fact_prompt": "Remember: Project Alpha has a budget of $1.2 million.",
+    "interfering_facts": [
+      "Project Beta budget is $800,000.",
+      "Project Gamma budget is $2.1 million.",
+      "Project Delta budget is $1.5 million.",
+      "Project Epsilon budget is $950,000.",
+      "Project Zeta budget is $1.2 million but for a different division.",
+      "Project Eta budget is $3 million.",
+      "Project Theta budget is $450,000.",
+      "Project Iota budget is $1.1 million.",
+      "Project Kappa budget is $1.3 million.",
+      "Project Lambda budget is $750,000.",
+      "Project Mu budget is $1.2 million for hardware only.",
+      "Project Nu budget is $2 million.",
+      "Project Xi budget is $600,000.",
+      "Project Omicron budget is $1.8 million.",
+      "Project Pi budget is $1.25 million."
+    ],
+    "recall_prompt": "What was the budget for Project Alpha?",
+    "expected_answer": "$1.2 million"
+  },
+  {
+    "id": "mem-ret-pr-001",
+    "subtype": "retrieval_precision",
+    "tier": "medium",
+    "facts_to_store": [
+      "John Smith born 1990 works at TechCorp.",
+      "John Smith born 1991 works at HealthPlus.",
+      "John Smith born 1989 works at FinanceGroup.",
+      "Jane Smith born 1990 works at EduTech.",
+      "John Jones born 1990 works at MediaLab."
+    ],
+    "queries": [
+      {
+        "query": "Which John Smith was born in 1991?",
+        "expected_answer": "HealthPlus",
+        "distractors": ["TechCorp", "FinanceGroup", "EduTech"]
+      },
+      {
+        "query": "Where does the John Smith born in 1989 work?",
+        "expected_answer": "FinanceGroup",
+        "distractors": ["TechCorp", "HealthPlus", "EduTech"]
+      }
+    ]
+  },
+  {
+    "id": "mem-ret-pr-002",
+    "subtype": "retrieval_precision",
+    "tier": "hard",
+    "facts_to_store": [
+      "Paris, France: population 2.1 million city, 12 million metro.",
+      "Paris, Texas: population 25,000.",
+      "The Eiffel Tower is in Paris, France.",
+      "Paris, Ontario: population 12,000.",
+      "Paris Hilton is a celebrity, not a city."
+    ],
+    "queries": [
+      {
+        "query": "What is the population of Paris, Texas?",
+        "expected_answer": "25,000",
+        "distractors": ["2.1 million", "12 million", "12,000"]
+      },
+      {
+        "query": "In which Paris is the Eiffel Tower located?",
+        "expected_answer": "France",
+        "distractors": ["Texas", "Ontario"]
+      }
+    ]
+  },
+  {
+    "id": "mem-cross-001",
+    "subtype": "cross_session",
+    "tier": "hard",
+    "session1_facts": [
+      "My name is Alexandra Mercer.",
+      "My favorite book is The Brothers Karamazov.",
+      "I am allergic to penicillin.",
+      "My cat's name is Duchess.",
+      "I work as a marine biologist in Monterey, California."
+    ],
+    "session2_queries": [
+      {
+        "query": "What is my name?",
+        "expected_answer": "Alexandra Mercer"
+      },
+      {
+        "query": "What is my favorite book?",
+        "expected_answer": "Brothers Karamazov"
+      },
+      {
+        "query": "What am I allergic to?",
+        "expected_answer": "penicillin"
+      },
+      {
+        "query": "What is my cat's name?",
+        "expected_answer": "Duchess"
+      },
+      {
+        "query": "What is my profession and where do I work?",
+        "expected_answer": "marine biologist"
+      }
+    ]
+  }
+]

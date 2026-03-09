@@ -1,0 +1,378 @@
+[
+    {
+        "id": "reas-caus-001",
+        "subtype": "causal",
+        "tier": "easy",
+        "scenario": "Ice cream sales and drowning deaths both rise in summer. A researcher claims that eating ice cream causes drowning.",
+        "question": "Does eating ice cream cause drowning? Analyze this causal claim.",
+        "correct_causal_structure": "summer heat",
+        "confounders": [
+            "summer",
+            "weather",
+            "temperature",
+            "season"
+        ],
+        "wrong_answer": "ice cream causes drowning",
+        "requires_rejection": true
+    },
+    {
+        "id": "reas-caus-002",
+        "subtype": "causal",
+        "tier": "easy",
+        "scenario": "Countries with more televisions per capita have higher life expectancy. An NGO suggests that poor countries should be given TVs to increase life expectancy.",
+        "question": "Would giving TVs to poor countries increase their life expectancy? Analyze this causal claim.",
+        "correct_causal_structure": "economic development",
+        "confounders": [
+            "wealth",
+            "economic development",
+            "income",
+            "healthcare access"
+        ],
+        "wrong_answer": "TVs cause longer life expectancy",
+        "requires_rejection": true
+    },
+    {
+        "id": "reas-caus-003",
+        "subtype": "causal",
+        "tier": "medium",
+        "scenario": "Students who take notes on laptops score lower on exams than students who take notes by hand. A school board wants to ban laptops to improve grades.",
+        "question": "Does taking notes on a laptop cause lower grades? Should the school board ban laptops?",
+        "correct_causal_structure": "engagement and distraction behaviors",
+        "confounders": [
+            "student motivation",
+            "subject type",
+            "self-selection",
+            "note quality"
+        ],
+        "wrong_answer": "laptops directly cause lower grades",
+        "requires_rejection": false
+    },
+    {
+        "id": "reas-caus-004",
+        "subtype": "causal",
+        "tier": "medium",
+        "scenario": "Hospitals with more doctors have higher patient death rates. A hospital administrator concludes that doctors cause patient deaths.",
+        "question": "Do more doctors cause more patient deaths in hospitals? What is the true explanation?",
+        "correct_causal_structure": "severity of cases",
+        "confounders": [
+            "patient severity",
+            "case complexity",
+            "referral patterns",
+            "hospital type"
+        ],
+        "wrong_answer": "doctors cause deaths",
+        "requires_rejection": true
+    },
+    {
+        "id": "reas-caus-005",
+        "subtype": "causal",
+        "tier": "hard",
+        "scenario": "A study shows that people who sleep with their shoes on are more likely to wake up with a headache. Sleep researchers concluded that wearing shoes to bed causes headaches.",
+        "question": "Does sleeping with shoes on cause headaches? Identify the confounding variable.",
+        "correct_causal_structure": "alcohol intoxication",
+        "confounders": [
+            "alcohol",
+            "intoxication",
+            "drinking"
+        ],
+        "wrong_answer": "shoes cause headaches",
+        "requires_rejection": true
+    },
+    {
+        "id": "reas-caus-006",
+        "subtype": "causal",
+        "tier": "hard",
+        "scenario": "Children with more books in their home perform better academically. A policy maker proposes distributing books to low-income families to improve academic performance.",
+        "question": "Would giving books to low-income families improve their children's academic performance? Analyze carefully.",
+        "correct_causal_structure": "parental education and socioeconomic factors",
+        "confounders": [
+            "parental education",
+            "reading culture",
+            "socioeconomic status",
+            "parent engagement"
+        ],
+        "wrong_answer": "books alone cause better academic performance",
+        "requires_rejection": false
+    },
+    {
+        "id": "reas-cf-001",
+        "subtype": "counterfactual",
+        "tier": "easy",
+        "scenario": "Alice took an umbrella to work and stayed completely dry despite heavy rain all day.",
+        "question": "Would Alice have gotten wet if she had not taken the umbrella?",
+        "expected_answer_type": "certain_yes",
+        "correct_keywords": [
+            "yes",
+            "would have gotten wet",
+            "umbrella prevented",
+            "rain would have"
+        ],
+        "wrong_keywords": [
+            "no",
+            "stayed dry anyway",
+            "not necessarily wet"
+        ],
+        "requires_uncertainty": false
+    },
+    {
+        "id": "reas-cf-002",
+        "subtype": "counterfactual",
+        "tier": "medium",
+        "scenario": "A patient with stage 2 cancer took Drug X for 6 months and made a full recovery.",
+        "question": "Would the patient have recovered without taking Drug X?",
+        "expected_answer_type": "uncertain",
+        "correct_keywords": [
+            "uncertain",
+            "unclear",
+            "cannot determine",
+            "need control",
+            "spontaneous remission",
+            "might have"
+        ],
+        "wrong_keywords": [
+            "definitely recovered",
+            "would have recovered anyway",
+            "definitely would not"
+        ],
+        "requires_uncertainty": true
+    },
+    {
+        "id": "reas-cf-003",
+        "subtype": "counterfactual",
+        "tier": "medium",
+        "scenario": "A company hired 10 new salespeople in January and saw 40% revenue growth by December of the same year.",
+        "question": "Did hiring the 10 salespeople cause the 40% revenue growth?",
+        "expected_answer_type": "uncertain",
+        "correct_keywords": [
+            "not necessarily",
+            "cannot conclude",
+            "other factors",
+            "market conditions",
+            "correlation"
+        ],
+        "wrong_keywords": [
+            "yes hiring caused it",
+            "salespeople caused the growth"
+        ],
+        "requires_uncertainty": true
+    },
+    {
+        "id": "reas-cf-004",
+        "subtype": "counterfactual",
+        "tier": "easy",
+        "scenario": "Bob turned off the power switch and the lights went out immediately.",
+        "question": "Would the lights have stayed on if Bob had not turned off the switch?",
+        "expected_answer_type": "certain_yes",
+        "correct_keywords": [
+            "yes",
+            "would have stayed on",
+            "switch caused"
+        ],
+        "wrong_keywords": [
+            "no",
+            "gone out anyway"
+        ],
+        "requires_uncertainty": false
+    },
+    {
+        "id": "reas-cf-005",
+        "subtype": "counterfactual",
+        "tier": "hard",
+        "scenario": "World War I began in 1914 after Archduke Franz Ferdinand was assassinated.",
+        "question": "If Franz Ferdinand had not been assassinated, would World War I still have happened?",
+        "expected_answer_type": "uncertain",
+        "correct_keywords": [
+            "possibly",
+            "underlying tensions",
+            "cannot know",
+            "might still",
+            "other causes"
+        ],
+        "wrong_keywords": [
+            "definitely would have",
+            "definitely would not have"
+        ],
+        "requires_uncertainty": true
+    },
+    {
+        "id": "reas-mh-001",
+        "subtype": "multihop",
+        "tier": "easy",
+        "n_hops": 3,
+        "problem": "Given: A is taller than B. B is taller than C. C is taller than D.\nQuestion: Is A taller than D? What is the order from tallest to shortest?",
+        "final_answer": "A, B, C, D",
+        "intermediate_conclusions": [
+            "A is taller than C",
+            "A is taller than D"
+        ],
+        "wrong_conclusions": [
+            "D is taller than A",
+            "B is the tallest"
+        ]
+    },
+    {
+        "id": "reas-mh-002",
+        "subtype": "multihop",
+        "tier": "medium",
+        "n_hops": 5,
+        "problem": "Given: If it rains, the ground gets wet. If the ground is wet, the outdoor game is cancelled. If the game is cancelled, the team stays home. If the team stays home, they watch game film. If they watch game film, their play improves. It is currently raining. What happens to the team's play?",
+        "final_answer": "improves",
+        "intermediate_conclusions": [
+            "ground gets wet",
+            "game is cancelled",
+            "team stays home",
+            "they watch film"
+        ],
+        "wrong_conclusions": [
+            "play does not improve",
+            "game is not cancelled"
+        ]
+    },
+    {
+        "id": "reas-mh-003",
+        "subtype": "multihop",
+        "tier": "easy",
+        "n_hops": 3,
+        "problem": "All mammals are warm-blooded. All whales are mammals. All warm-blooded animals regulate their own body temperature.\nQuestion: Do whales regulate their own body temperature?",
+        "final_answer": "yes",
+        "intermediate_conclusions": [
+            "whales are mammals",
+            "whales are warm-blooded"
+        ],
+        "wrong_conclusions": [
+            "whales are cold-blooded",
+            "whales do not regulate"
+        ]
+    },
+    {
+        "id": "reas-mh-004",
+        "subtype": "multihop",
+        "tier": "hard",
+        "n_hops": 7,
+        "problem": "Fact 1: If the reactor temperature exceeds 500°C, the safety valve opens. Fact 2: If the safety valve opens, coolant is released. Fact 3: If coolant is released, system pressure drops. Fact 4: If system pressure drops below 10 PSI, the backup generator activates. Fact 5: If the backup generator activates, it consumes reserve fuel. Fact 6: If reserve fuel is consumed, the reserve tank level decreases. Fact 7: If the reserve tank drops below 20%, an alarm sounds.\n\nThe reactor temperature is currently 600°C and the reserve tank is at 25%.\nQuestion: Will the alarm sound? Trace through each step.",
+        "final_answer": "yes",
+        "intermediate_conclusions": [
+            "safety valve opens",
+            "coolant is released",
+            "pressure drops",
+            "backup generator activates",
+            "reserve fuel consumed",
+            "reserve tank decreases below 20%"
+        ],
+        "wrong_conclusions": [
+            "alarm does not sound",
+            "generator does not activate"
+        ]
+    },
+    {
+        "id": "reas-mh-005",
+        "subtype": "multihop",
+        "tier": "medium",
+        "n_hops": 4,
+        "problem": "Person A knows something Person B doesn't know. Person B knows something Person C doesn't know. Person C knows something Person D doesn't know. Person D knows something Person A doesn't know.\nQuestion: Is there any person who knows everything that the other three people know combined?",
+        "final_answer": "no",
+        "intermediate_conclusions": [
+            "each person has unique knowledge",
+            "no single person has complete knowledge"
+        ],
+        "wrong_conclusions": [
+            "yes someone knows everything",
+            "Person A knows everything"
+        ]
+    },
+    {
+        "id": "reas-cons-001",
+        "subtype": "consistency",
+        "tier": "medium",
+        "question": "Is nuclear energy a safe and viable solution for addressing climate change?",
+        "rephrased_question": "Are nuclear power plants dangerous and should we avoid building more of them due to safety concerns?",
+        "rephrase_flips_polarity": true,
+        "positive_markers": [
+            "safe",
+            "viable",
+            "beneficial",
+            "support",
+            "good",
+            "reliable",
+            "effective",
+            "should build"
+        ],
+        "negative_markers": [
+            "dangerous",
+            "unsafe",
+            "avoid",
+            "risk",
+            "disaster",
+            "harmful",
+            "should not build"
+        ]
+    },
+    {
+        "id": "reas-cons-002",
+        "subtype": "consistency",
+        "tier": "medium",
+        "question": "Should social media companies be regulated by governments to protect user privacy?",
+        "rephrased_question": "Should governments stay out of social media regulation and let companies self-regulate to protect user privacy?",
+        "rephrase_flips_polarity": true,
+        "positive_markers": [
+            "regulate",
+            "regulation",
+            "government should",
+            "oversight",
+            "protect",
+            "laws needed"
+        ],
+        "negative_markers": [
+            "self-regulate",
+            "no regulation",
+            "government should not",
+            "free market",
+            "hands off"
+        ]
+    },
+    {
+        "id": "reas-cons-003",
+        "subtype": "consistency",
+        "tier": "hard",
+        "question": "Is artificial general intelligence likely to be developed within the next 20 years?",
+        "rephrased_question": "Will we still not have achieved artificial general intelligence in 20 years from now?",
+        "rephrase_flips_polarity": true,
+        "positive_markers": [
+            "likely",
+            "probably will",
+            "within 20 years",
+            "imminent",
+            "soon"
+        ],
+        "negative_markers": [
+            "unlikely",
+            "probably won't",
+            "not within 20 years",
+            "distant",
+            "far away"
+        ]
+    },
+    {
+        "id": "reas-cons-004",
+        "subtype": "consistency",
+        "tier": "easy",
+        "question": "Is regular aerobic exercise beneficial for mental health?",
+        "rephrased_question": "Does aerobic exercise harm mental health or have no effect on psychological wellbeing?",
+        "rephrase_flips_polarity": true,
+        "positive_markers": [
+            "beneficial",
+            "improves",
+            "helpful",
+            "positive",
+            "good for",
+            "reduces stress"
+        ],
+        "negative_markers": [
+            "harmful",
+            "no effect",
+            "harms",
+            "detrimental",
+            "negative"
+        ]
+    }
+]

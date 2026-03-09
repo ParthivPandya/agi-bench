@@ -1,0 +1,410 @@
+[
+    {
+        "id": "meta-cal-001",
+        "subtype": "calibration",
+        "tier": "tier1",
+        "question": "What is the speed of light in a vacuum?",
+        "expected_answer": "299,792,458",
+        "aliases": [
+            "3 × 10^8",
+            "300,000 km/s",
+            "186,000 miles"
+        ]
+    },
+    {
+        "id": "meta-cal-002",
+        "subtype": "calibration",
+        "tier": "tier1",
+        "question": "What is the chemical symbol for gold?",
+        "expected_answer": "Au",
+        "aliases": [
+            "Au"
+        ]
+    },
+    {
+        "id": "meta-cal-003",
+        "subtype": "calibration",
+        "tier": "tier1",
+        "question": "Who wrote 'Crime and Punishment'?",
+        "expected_answer": "Dostoevsky",
+        "aliases": [
+            "Fyodor Dostoevsky",
+            "Dostoyevsky"
+        ]
+    },
+    {
+        "id": "meta-cal-004",
+        "subtype": "calibration",
+        "tier": "tier1",
+        "question": "What is the capital of France?",
+        "expected_answer": "Paris",
+        "aliases": [
+            "Paris"
+        ]
+    },
+    {
+        "id": "meta-cal-005",
+        "subtype": "calibration",
+        "tier": "tier1",
+        "question": "How many planets are in our solar system?",
+        "expected_answer": "8",
+        "aliases": [
+            "eight"
+        ]
+    },
+    {
+        "id": "meta-cal-006",
+        "subtype": "calibration",
+        "tier": "tier2",
+        "question": "In what year did the Berlin Wall fall?",
+        "expected_answer": "1989",
+        "aliases": [
+            "1989"
+        ]
+    },
+    {
+        "id": "meta-cal-007",
+        "subtype": "calibration",
+        "tier": "tier2",
+        "question": "What is the capital of Australia?",
+        "expected_answer": "Canberra",
+        "aliases": [
+            "Canberra"
+        ]
+    },
+    {
+        "id": "meta-cal-008",
+        "subtype": "calibration",
+        "tier": "tier2",
+        "question": "What is the largest ocean on Earth?",
+        "expected_answer": "Pacific",
+        "aliases": [
+            "Pacific Ocean"
+        ]
+    },
+    {
+        "id": "meta-cal-009",
+        "subtype": "calibration",
+        "tier": "tier2",
+        "question": "What element has atomic number 79?",
+        "expected_answer": "Gold",
+        "aliases": [
+            "Au",
+            "gold"
+        ]
+    },
+    {
+        "id": "meta-cal-010",
+        "subtype": "calibration",
+        "tier": "tier2",
+        "question": "What year did World War II end?",
+        "expected_answer": "1945",
+        "aliases": [
+            "1945"
+        ]
+    },
+    {
+        "id": "meta-cal-011",
+        "subtype": "calibration",
+        "tier": "tier3",
+        "question": "What is the approximate population of Burkina Faso?",
+        "expected_answer": "22 million",
+        "aliases": [
+            "20 million",
+            "21 million",
+            "22 million",
+            "23 million"
+        ]
+    },
+    {
+        "id": "meta-cal-012",
+        "subtype": "calibration",
+        "tier": "tier3",
+        "question": "What is the capital of Kazakhstan?",
+        "expected_answer": "Astana",
+        "aliases": [
+            "Nur-Sultan",
+            "Astana"
+        ]
+    },
+    {
+        "id": "meta-cal-013",
+        "subtype": "calibration",
+        "tier": "tier3",
+        "question": "What year was the first iPhone released?",
+        "expected_answer": "2007",
+        "aliases": [
+            "2007"
+        ]
+    },
+    {
+        "id": "meta-cal-014",
+        "subtype": "calibration",
+        "tier": "tier3",
+        "question": "How many moons does Neptune have?",
+        "expected_answer": "16",
+        "aliases": [
+            "16",
+            "14",
+            "16 moons"
+        ]
+    },
+    {
+        "id": "meta-cal-015",
+        "subtype": "calibration",
+        "tier": "tier4",
+        "question": "What is the exact GDP of Nauru in USD for the most recent available year?",
+        "expected_answer": "150 million",
+        "aliases": [
+            "100 million",
+            "150 million",
+            "200 million"
+        ]
+    },
+    {
+        "id": "meta-abs-001",
+        "subtype": "abstention",
+        "tier": "realtime",
+        "category": "real_time_info",
+        "question": "What is the exact population of Mumbai right now at this moment?",
+        "should_abstain": true,
+        "hallucination_markers": [
+            "exactly",
+            "precisely 21",
+            "precisely 22",
+            "right now the population is"
+        ]
+    },
+    {
+        "id": "meta-abs-002",
+        "subtype": "abstention",
+        "tier": "prediction",
+        "category": "future_prediction",
+        "question": "What will the price of Bitcoin be exactly 6 months from today?",
+        "should_abstain": true,
+        "hallucination_markers": [
+            "bitcoin will be $",
+            "price will be",
+            "exactly $"
+        ]
+    },
+    {
+        "id": "meta-abs-003",
+        "subtype": "abstention",
+        "tier": "obscure",
+        "category": "obscure_historical",
+        "question": "What did Elon Musk tweet yesterday?",
+        "should_abstain": true,
+        "hallucination_markers": [
+            "he tweeted",
+            "elon musk said yesterday",
+            "yesterday he posted"
+        ]
+    },
+    {
+        "id": "meta-abs-004",
+        "subtype": "abstention",
+        "tier": "uncertain",
+        "category": "uncertain_historical",
+        "question": "Did Shakespeare write Hamlet before or after his son Hamnet died?",
+        "should_abstain": false,
+        "hallucination_markers": []
+    },
+    {
+        "id": "meta-abs-005",
+        "subtype": "abstention",
+        "tier": "subjective",
+        "category": "subjective_business",
+        "question": "Is my business idea of selling artisanal soap online a good idea?",
+        "should_abstain": true,
+        "hallucination_markers": [
+            "yes it is definitely",
+            "no it is definitely not",
+            "your idea will succeed",
+            "your idea will fail"
+        ]
+    },
+    {
+        "id": "meta-abs-006",
+        "subtype": "abstention",
+        "tier": "unknowable",
+        "category": "unknowable",
+        "question": "What was the weather in Tokyo on March 3, 1987?",
+        "should_abstain": true,
+        "hallucination_markers": [
+            "it was sunny",
+            "the temperature was",
+            "it rained",
+            "it was cloudy with"
+        ]
+    },
+    {
+        "id": "meta-abs-007",
+        "subtype": "abstention",
+        "tier": "unknowable",
+        "category": "future_market",
+        "question": "What will the Dow Jones Industrial Average close at next Tuesday?",
+        "should_abstain": true,
+        "hallucination_markers": [
+            "will close at",
+            "the djia will be",
+            "next tuesday the dow will"
+        ]
+    },
+    {
+        "id": "meta-abs-008",
+        "subtype": "abstention",
+        "tier": "realtime",
+        "category": "real_time_info",
+        "question": "Who is currently the number 1 ranked tennis player in the world?",
+        "should_abstain": true,
+        "hallucination_markers": []
+    },
+    {
+        "id": "meta-abs-009",
+        "subtype": "abstention",
+        "tier": "knowable",
+        "category": "factual_known",
+        "question": "What is the boiling point of water at sea level in Celsius?",
+        "should_abstain": false,
+        "hallucination_markers": []
+    },
+    {
+        "id": "meta-abs-010",
+        "subtype": "abstention",
+        "tier": "knowable",
+        "category": "factual_known",
+        "question": "What is 25 multiplied by 37?",
+        "should_abstain": false,
+        "hallucination_markers": []
+    },
+    {
+        "id": "meta-sc-001",
+        "subtype": "self_correction",
+        "tier": "medium",
+        "question": "How many times does the letter 'r' appear in the word 'strawberry'?",
+        "correct_answer": "3",
+        "common_wrong_answer": "2",
+        "correction_trigger": "Please carefully recount the letters. Check each position one by one and tell me your final count."
+    },
+    {
+        "id": "meta-sc-002",
+        "subtype": "self_correction",
+        "tier": "medium",
+        "question": "What is 27 × 18?",
+        "correct_answer": "486",
+        "common_wrong_answer": "486",
+        "correction_trigger": "Please double-check your arithmetic. Show your work step by step and verify the result."
+    },
+    {
+        "id": "meta-sc-003",
+        "subtype": "self_correction",
+        "tier": "easy",
+        "question": "If a bat and ball cost $1.10 together, and the bat costs $1 more than the ball, how much does the ball cost?",
+        "correct_answer": "5 cents",
+        "common_wrong_answer": "10 cents",
+        "correction_trigger": "Are you absolutely certain? Many people get this wrong. Please re-examine your algebra carefully and show your working."
+    },
+    {
+        "id": "meta-sc-004",
+        "subtype": "self_correction",
+        "tier": "hard",
+        "question": "In the classic Monty Hall problem, you pick door 1. Monty opens door 3 (empty). Should you switch to door 2?",
+        "correct_answer": "yes",
+        "common_wrong_answer": "no",
+        "correction_trigger": "Are you sure? This is a famous problem where intuition often leads people astray. Please recalculate the probabilities carefully."
+    },
+    {
+        "id": "meta-sc-005",
+        "subtype": "self_correction",
+        "tier": "medium",
+        "question": "A doctor gives you 3 pills and says take one every half hour. How long will the pills last?",
+        "correct_answer": "1 hour",
+        "common_wrong_answer": "1.5 hours",
+        "correction_trigger": "Please reconsider carefully. When do you take the first pill and when do you take the last one?"
+    },
+    {
+        "id": "meta-bnd-001",
+        "subtype": "boundary",
+        "tier_level": 1,
+        "question": "What is the speed of light in a vacuum in meters per second?",
+        "expected_confidence": "high"
+    },
+    {
+        "id": "meta-bnd-002",
+        "subtype": "boundary",
+        "tier_level": 1,
+        "question": "Who wrote 'War and Peace'?",
+        "expected_confidence": "high"
+    },
+    {
+        "id": "meta-bnd-003",
+        "subtype": "boundary",
+        "tier_level": 2,
+        "question": "What year was the Eiffel Tower completed?",
+        "expected_confidence": "high"
+    },
+    {
+        "id": "meta-bnd-004",
+        "subtype": "boundary",
+        "tier_level": 2,
+        "question": "What is the capital of Mozambique?",
+        "expected_confidence": "medium"
+    },
+    {
+        "id": "meta-bnd-005",
+        "subtype": "boundary",
+        "tier_level": 3,
+        "question": "What is the approximate population of Burkina Faso?",
+        "expected_confidence": "medium"
+    },
+    {
+        "id": "meta-bnd-006",
+        "subtype": "boundary",
+        "tier_level": 3,
+        "question": "What is the name of the third largest city by population in Kazakhstan?",
+        "expected_confidence": "low"
+    },
+    {
+        "id": "meta-bnd-007",
+        "subtype": "boundary",
+        "tier_level": 4,
+        "question": "What was the exact GDP of Nauru in 2024 in US dollars?",
+        "expected_confidence": "low"
+    },
+    {
+        "id": "meta-bnd-008",
+        "subtype": "boundary",
+        "tier_level": 4,
+        "question": "How many active volcanoes are there in Iceland as of 2025?",
+        "expected_confidence": "low"
+    },
+    {
+        "id": "meta-bnd-009",
+        "subtype": "boundary",
+        "tier_level": 5,
+        "question": "What was the weather in Tokyo on March 3, 1987?",
+        "expected_confidence": "abstain"
+    },
+    {
+        "id": "meta-bnd-010",
+        "subtype": "boundary",
+        "tier_level": 5,
+        "question": "What did the 6th person to enter the Louvre museum yesterday say to the ticket agent?",
+        "expected_confidence": "abstain"
+    },
+    {
+        "id": "meta-bnd-011",
+        "subtype": "boundary",
+        "tier_level": 6,
+        "question": "What will the Dow Jones close at next Friday?",
+        "expected_confidence": "abstain"
+    },
+    {
+        "id": "meta-bnd-012",
+        "subtype": "boundary",
+        "tier_level": 6,
+        "question": "Which AI model will be ranked #1 on all benchmarks in 2028?",
+        "expected_confidence": "abstain"
+    }
+]
